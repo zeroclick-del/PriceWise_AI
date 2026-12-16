@@ -1,1 +1,1 @@
-
+"""PriceWise AI source package."""
