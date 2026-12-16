@@ -15,7 +15,7 @@ from src.preprocessing import add_calendar_features
 st.set_page_config(page_title="PriceWise AI", page_icon="📈", layout="wide")
 
 PROJECT_ROOT = Path(__file__).resolve().parent
-MODEL_PATH = MODELS_DIR / "demand_model.keras"
+MODEL_PATH = MODELS_DIR / "demand_model.h5"
 PREPROCESSOR_PATH = MODELS_DIR / "preprocessor.joblib"
 
 
