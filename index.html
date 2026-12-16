@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PriceWise AI | Demand Forecasting</title>
+<style>
+:root{--navy:#14213d;--blue:#3157d5;--ink:#20283a;--muted:#667085;--line:#e6eaf0;--bg:#f6f8fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Arial,sans-serif}
+header{background:white;border-bottom:1px solid var(--line);padding:16px 6%}
+.brand{font-weight:800;color:var(--navy);font-size:21px}.brand span{color:var(--blue)}
+main{max-width:1050px;margin:auto;padding:55px 22px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center}
+.tag{display:inline-block;background:#eaf0ff;color:var(--blue);padding:6px 12px;border-radius:30px;font-size:13px;font-weight:bold}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.08;letter-spacing:-2px;color:var(--navy);margin:18px 0}
+h1 span{color:var(--blue)}p{color:var(--muted)}
+.panel,.card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 12px 35px #14213d0d}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:#f7f9ff;padding:15px;border-radius:12px}.stat b{display:block;color:var(--navy);font-size:20px}
+section{margin-top:65px}.center{text-align:center;max-width:680px;margin:0 auto 25px}
+h2{color:var(--navy);font-size:30px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card h3{margin-top:5px;color:var(--navy)}.icon{font-size:25px}
+.notice{background:#fff8e6;border:1px solid #efdca9;color:#765615;padding:14px;border-radius:12px;margin-bottom:18px}
+.form{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}label{font-weight:bold;font-size:14px}
+input{display:block;width:100%;padding:11px;margin-top:7px;border:1px solid #d5dbea;border-radius:9px;font-size:16px}
+button{margin-top:18px;background:var(--blue);color:white;border:0;padding:12px 18px;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer}
+.results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.result{background:#f4f7ff;border-radius:12px;padding:14px}.result small{display:block;color:var(--muted)}.result b{font-size:20px;color:var(--navy)}
+footer{background:var(--navy);color:white;padding:25px 6%;margin-top:65px}footer p{color:#c5d0e7}
+@media(max-width:750px){.hero,.cards,.form,.results{grid-template-columns:1fr}.hero{gap:20px}main{padding-top:35px}}
+</style>
+</head>
+<body>
+<header><div class="brand">↗ PriceWise <span>AI</span></div></header>
+<main>
+<div class="hero">
+ <div>
+  <div class="tag">MGT388 · Deep Learning Project</div>
+  <h1>Smarter demand insights. <span>Better pricing decisions.</span></h1>
+  <p>PriceWise AI is a retail demand forecasting and revenue-based price suggestion project. It is designed to estimate product demand and compare potential selling prices using historical retail data.</p>
+ </div>
+ <div class="panel">
+  <h3 style="color:#14213d;margin-top:0">Project overview</h3>
+  <div class="stats">
+   <div class="stat"><small>Core task</small><b>Demand forecast</b></div>
+   <div class="stat"><small>Model approach</small><b>MLP / ANN</b></div>
+   <div class="stat"><small>Price analysis</small><b>Scenario testing</b></div>
+   <div class="stat"><small>Business measure</small><b>Revenue</b></div>
+  </div>
+  <p><small>Project preview — not live model output.</small></p>
+ </div>
+</div>
+
+<section>
+ <div class="center"><h2>What PriceWise AI does</h2><p>Turns retail data into demand estimates and practical price comparisons.</p></div>
+ <div class="cards">
+  <div class="card"><div class="icon">📊</div><h3>Demand forecasting</h3><p>Estimates product demand using historical sales, price, discounts, marketing, seasonality and other available features.</p></div>
+  <div class="card"><div class="icon">🏷️</div><h3>Price scenario analysis</h3><p>Compares candidate selling prices and their corresponding demand estimates.</p></div>
+  <div class="card"><div class="icon">💡</div><h3>Revenue comparison</h3><p>Calculates expected revenue as selling price multiplied by predicted demand.</p></div>
+ </div>
+</section>
+
+<section>
+ <div class="center"><h2>Revenue calculator preview</h2><p>A simple front-end demonstration of the revenue formula.</p></div>
+ <div class="panel">
+  <div class="notice"><b>Important:</b> This is a static HTML page. It does not run the trained TensorFlow model. This calculator only demonstrates price × demand; it is not a machine-learning prediction.</div>
+  <div class="form">
+   <label>Selling price<input id="price" type="number" min="0" step=".01" value="100"></label>
+   <label>Demand (units)<input id="demand" type="number" min="0" step="1" value="1000"></label>
+   <label>&nbsp;<span style="display:block;color:#667085;font-weight:normal;margin-top:7px">Enter example values</span></label>
+  </div>
+  <button onclick="calculate()">Calculate revenue</button>
+  <div class="results">
+   <div class="result"><small>Selling price</small><b id="outPrice">100.00</b></div>
+   <div class="result"><small>Demand</small><b id="outDemand">1,000</b></div>
+   <div class="result"><small>Expected revenue</small><b id="outRevenue">100,000.00</b></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="center"><h2>Project methodology</h2><p>High-level machine-learning workflow.</p></div>
+ <div class="cards">
+  <div class="card"><h3>1. Data preparation</h3><p>Explore and clean retail data, create date-based features, and preprocess numerical and categorical variables.</p></div>
+  <div class="card"><h3>2. Model development</h3><p>Use chronological train, validation and test sets to train and evaluate a multilayer perceptron neural network.</p></div>
+  <div class="card"><h3>3. Price comparison</h3><p>Compare expected revenue across price scenarios using predicted demand from the trained model.</p></div>
+ </div>
+</section>
+<section class="panel">
+ <h2>Limitations to keep in mind</h2>
+ <ul>
+  <li>Revenue is not profit; unit cost is not included in the dataset.</li>
+  <li>Price scenario comparisons do not prove that changing price causes demand to change.</li>
+  <li>The observed price-demand relationship in the dataset was weak, so suggestions should be treated as experimental.</li>
+  <li>Features such as stock availability and base sales must be known before the forecast period to avoid data leakage.</li>
+ </ul>
+</section>
+</main>
+<footer><b>PriceWise AI</b><p>Demand Forecasting &amp; Revenue-Based Price Suggestions · MGT388 · COMSATS University Islamabad</p></footer>
+<script>
+function calculate(){
+ const p=Math.max(0,Number(document.getElementById('price').value)||0);
+ const d=Math.max(0,Number(document.getElementById('demand').value)||0);
+ document.getElementById('outPrice').textContent=p.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+ document.getElementById('outDemand').textContent=Math.round(d).toLocaleString();
+ document.getElementById('outRevenue').textContent=(p*d).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+calculate();
+</script>
+</body>
+</html>
